@@ -1,0 +1,48 @@
+<div id="carouselChallenges" class="carousel slide" data-bs-ride="carousel">
+  
+  <!-- Indicateurs -->
+  <div class="carousel-indicators">
+    <button *ngFor="let slide of challengeSlides; let i = index"
+            type="button"
+            data-bs-target="#carouselChallenges"
+            [attr.data-bs-slide-to]="i"
+            [class.active]="i === 0"
+            [attr.aria-label]="'Slide ' + (i+1)">
+    </button>
+  </div>
+
+  <!-- Slides -->
+  <div class="carousel-inner">
+    <div *ngFor="let group of challengeSlides; let i = index" 
+         class="carousel-item" 
+         [class.active]="i === 0">
+      <div class="row">
+        <div class="col-md-3" *ngFor="let challenge of group">
+          <div class="card shadow h-100">
+            <div class="card-body text-center">
+              <h6 class="fw-bold">🏁 Challenge en cours</h6>
+              <p class="fw-bold text-primary">{{ challenge.name }}</p>
+              <span class="fw-bold">
+                Du {{ challenge.dateDebut | date:'dd/MM/yyyy' }}  
+                au {{ challenge.dateFin | date:'dd/MM/yyyy' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bouton précédent -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselChallenges" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Précédent</span>
+  </button>
+
+  <!-- Bouton suivant -->
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselChallenges" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Suivant</span>
+  </button>
+
+</div>

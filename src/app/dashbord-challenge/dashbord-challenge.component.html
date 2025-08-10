@@ -1,0 +1,163 @@
+<mat-card class="participation-card" *ngIf="!loading && stats">
+  <mat-card-header>
+    <mat-card-title class="title-simple">Participants</mat-card-title>
+
+  </mat-card-header>
+<br>
+  <mat-card-content>
+    <!-- Section KPIs -->
+    <div class="kpi-container">
+      <div class="kpi-box mat-elevation-z2">
+        <div class="kpi-label">Total acceptés</div>
+        <div class="kpi-value">{{ stats.totalAccepted }}</div>
+      </div>
+      <div class="kpi-box mat-elevation-z2 active">
+        <div class="kpi-label">Actifs</div>
+        <div class="kpi-value">{{ stats.active }}</div>
+      </div>
+      <div class="kpi-box mat-elevation-z2 inactive">
+        <div class="kpi-label">Inactifs</div>
+        <div class="kpi-value">{{ stats.inactive }}</div>
+      </div>
+      <div class="kpi-box mat-elevation-z2">
+        <div class="kpi-label">Taux</div>
+        <div class="kpi-value">{{ stats.participationRate }}%</div>
+      </div>
+    </div>
+
+    <hr />
+    <br>
+<br>
+    <!-- Section tableau -->
+    <h3 class="title-simple"></h3>
+    <table class="table table-hover table-striped">
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Nom</th>
+          <th>Rôle</th>
+          <th>État</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of pagedData">
+          <td>{{ p.codePar }}</td>
+          <td>{{ p.nom }}</td>
+          <td>{{ p.role }}</td>
+          <td>
+            <span [ngClass]="p.etat === 'ACTIVE' ? 'etat-active' : 'etat-inactive'">
+              {{ p.etat }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <mat-paginator
+      [length]="participants.length"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="[3, 5, 6]"
+      showFirstLastButtons
+      (page)="onPageChange($event)">
+    </mat-paginator>
+  </mat-card-content>
+</mat-card>
+
+<mat-progress-spinner *ngIf="loading" mode="indeterminate" color="primary"></mat-progress-spinner>
+
+<br> 
+<br>
+<mat-card class="participation-card" *ngIf="!loading">
+  <mat-card-header>
+    <mat-card-title class="title-simple">Performance de vente </mat-card-title>
+  </mat-card-header>
+<br>
+<br>
+  <mat-card-content>
+    <div class="kpi-container">
+      <div class="kpi-box mat-elevation-z2">
+        <div class="kpi-label">Revenu total</div>
+        <div class="kpi-value">{{ revenuTotal | number:'1.0-2' }} DT</div>
+      </div>
+
+      <div class="kpi-box mat-elevation-z2 active">
+        <div class="kpi-label">Contrats Agents</div>
+        <div class="kpi-value">{{ contratsAgents }}</div>
+      </div>
+
+      <div class="kpi-box mat-elevation-z2 inactive">
+        <div class="kpi-label">Contrats Salariés</div>
+        <div class="kpi-value">{{ contratsSalaries }}</div>
+      </div>
+    </div>
+  </mat-card-content>
+
+<br>
+<mat-spinner *ngIf="loading" diameter="30"></mat-spinner>
+
+<div class="chart-container" *ngIf="!loading && !errorMsg">
+ 
+   <mat-card-title class="title-simple1">Répartition Graphique </mat-card-title>
+   <br>
+
+  <canvas #donutChart></canvas>
+</div>
+
+<div *ngIf="errorMsg" class="alert alert-danger">
+  {{ errorMsg }}
+</div>
+
+</mat-card>
+
+<hr>
+<div style="display: flex; align-items: center; gap: 16px;">
+  <mat-form-field  style="width: 200px; margin: 0;">
+    <mat-label>Rôle</mat-label>
+    <mat-select [(value)]="role" id="roleSelect">
+      <mat-option *ngFor="let r of roles" [value]="r">{{ r }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" style="width: 120px; margin: 0;">
+    <mat-label>Top N</mat-label>
+    <input matInput type="number" [(ngModel)]="n" min="1" max="50" id="topN" />
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" (click)="loadClassement()">Afficher</button>
+</div>
+
+
+
+
+
+
+
+
+<table class="table table-striped table-hover mt-3" *ngIf="classementList.length > 0">
+  <thead>
+    <tr>
+      <th>Rang</th>
+      <th>Nom</th>
+      <th>Email</th>
+      <th>Agence</th>
+      <th>Région</th>
+      <th>Nombre Contrats</th>
+      <th>Total Prime</th>
+      <th>Score</th>
+      <th>Role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of classementList">
+      <td>{{ item.rang }}</td>
+      <td>{{ item.nom }}</td>
+      <td>{{ item.email }}</td>
+      <td>{{ item.agence }}</td>
+      <td>{{ item.region }}</td>
+      <td>{{ item.nombreContrats }}</td>
+      <td>{{ item.totalPrime | number:'1.2-2' }}</td>
+      <td>{{ item.score }}</td>
+      <td>{{ item.role }}</td>
+    </tr>
+  </tbody>
+</table>

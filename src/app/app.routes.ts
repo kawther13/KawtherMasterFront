@@ -29,6 +29,8 @@ import { GainComponent } from './gain/gain.component';
 import { AdminNotificationComponent } from './notification/admin-notification/admin-notification.component';
 import { AddChallengeStepperComponent } from './add-challenge-stepper/add-challenge-stepper.component';
 import { DashbordUserComponent } from './dashbord-user/dashbord-user.component';
+import { SliderComponent } from './slider/slider.component';
+import { DashbordChallengeComponent } from './dashbord-challenge/dashbord-challenge.component';
 
 
 export const routes: Routes = [
@@ -56,12 +58,13 @@ export const routes: Routes = [
   path: 'challenge-stepper',
   component: AddChallengeStepperComponent
 }
+, { path: 'challengedetails/:id', component: DashbordChallengeComponent },
 
 ]
 
 
 
-}
-
+},
+{path:'slide',component:SliderComponent}
 
 ];

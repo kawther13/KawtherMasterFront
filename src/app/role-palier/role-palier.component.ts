@@ -84,9 +84,16 @@ export class RolePalierComponent {
     if (!this.rolePalierId) return;
 
     if (this.rolePalier.typeGain === 'classement') {
-      this.rolePalier.palierClassements.forEach(p => {
-        this.palierClassementService.add(this.rolePalierId!, p).subscribe();
+    // 🔒 S'assurer de respecter l'ordre d'affichage (ordre du tableau)
+    const sortedPaliers = [...this.rolePalier.palierClassements]; // Copier si besoin
+    console.log('Paliers Classement à enregistrer dans l’ordre:', sortedPaliers);
+
+    sortedPaliers.forEach(p => {
+      this.palierClassementService.add(this.rolePalierId!, p).subscribe({
+        next: () => console.log(`✅ Palier ajouté: ${p.nbr} gagnants - ${p.montant} DT`),
+        error: err => console.error('Erreur lors de l’ajout du palier:', err)
       });
+    });
     } else if (this.rolePalier.typeGain === 'palier') {
       this.rolePalier.palierIntervalles.forEach(p => {
         this.palierIntervalleService.add(this.rolePalierId!, p).subscribe();
@@ -114,9 +121,27 @@ export class RolePalierComponent {
     this.rolePalier.commissions.push({ min: 0, max: 0, pourcentage: 0 });
   }
 
-  removeClassement(i: number) {
+  removeClassement(i: number): void {
+  const palier = this.rolePalier.palierClassements[i];
+
+  // Si le palier est déjà en base (il a un ID), on le supprime aussi côté serveur
+  if (palier.id) {
+    this.palierClassementService.delete(palier.id).subscribe({
+      next: () => {
+        console.log(`✅ Palier avec ID ${palier.id} supprimé de la base.`);
+        this.rolePalier.palierClassements.splice(i, 1); // Supprimer de la liste après succès
+      },
+      error: err => {
+        console.error('❌ Erreur lors de la suppression du palier :', err);
+        alert('Erreur lors de la suppression du palier.');
+      }
+    });
+  } else {
+    // Si pas encore enregistré en base, suppression locale seulement
     this.rolePalier.palierClassements.splice(i, 1);
   }
+}
+
 
   removeIntervalle(i: number) {
     this.rolePalier.palierIntervalles.splice(i, 1);

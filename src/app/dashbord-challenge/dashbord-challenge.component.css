@@ -1,0 +1,99 @@
+/* participation-card.component.scss */
+.participation-card {
+  margin: 16px;
+}
+
+.kpi-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.kpi-box {
+  flex: 1 1 calc(25% - 12px);
+  background: #f5f5f5;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.kpi-label {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.kpi-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.kpi-box.active {
+  background: #e8f5e9; /* vert clair */
+  color: #2e7d32;
+}
+
+.kpi-box.inactive {
+  background: #ffebee; /* rouge clair */
+  color: #c62828;
+}
+
+.etat-active {
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.etat-inactive {
+  color: #c62828;
+  font-weight: bold;
+}
+
+mat-card {
+  margin: 16px;
+}
+
+table {
+  width: 100%;
+}
+.card-title-simple {
+  padding: 12px 16px;
+  background: transparent;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.title-simple {
+  font-family: "Roboto", sans-serif;
+  font-weight: 600;
+  font-size: 40px;
+  color: #02293c; /* gris foncé */
+  letter-spacing: 0.2px;
+  margin: 0;
+}
+
+.title-simple1 {
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  font-size: 30px;
+  color: #4c748d; /* gris foncé */
+  letter-spacing: 0.2px;
+  margin: 0;
+}
+.chart-container {
+  width: 350px;
+  height: 350px;
+  margin: auto;  
+ position: relative;
+  /* Optionnel : si tu veux un peu d’espace à gauche */
+  margin-left: 5px;
+  margin-bottom: 100px;
+}
+
+canvas {
+  /* Permet à Chart.js d'étirer le canvas dans le container */
+  width: 100% !important;
+  height: 100% !important;
+  
+}
+
+
+

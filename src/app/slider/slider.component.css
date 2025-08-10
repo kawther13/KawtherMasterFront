@@ -1,0 +1,15 @@
+/* Styles optionnels pour améliorer l'affichage */
+.carousel {
+  max-width: 100%;
+  margin: auto;
+}
+
+.card {
+  border: none;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  opacity: 1; /* Assure que les boutons sont visibles */
+  z-index: 10; /* Assure que les boutons sont au-dessus des autres éléments */
+}

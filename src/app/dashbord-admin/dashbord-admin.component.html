@@ -3,55 +3,115 @@
   <div class="container-fluid">
 
     <!-- Titre du dashboard -->
-    <h3 class="fw-bold fs-4 mb-4">📊 Admin Dashboard</h3>
+    <h3 class="fw-bold fs-4 mb-4"> Admin Dashboard</h3>
 
-<div class="row" *ngIf="challengesEnCours.length > 0; else aucunChallenge">
-  <div class="col-12 col-md-3 mb-4" *ngFor="let challenge of challengesEnCours">
-    <div class="card shadow">
-      <div class="card-hover card-body py-4">
-        <h6 class="mb-2 fw-bold">🏁 Challenge en cours</h6>
 
-        <!-- Nom du challenge -->
-        <p class="fw-bold mb-2 text-primary">
-          {{ challenge.name }}
+
+
+
+
+
+
+
+
+<div id="carouselChallenges" class="carousel slide custom-carousel" data-bs-ride="carousel">
+
+  <!-- Indicateurs -->
+  <div class="carousel-indicators">
+    <button *ngFor="let slide of challengeSlides; let i = index"
+            type="button"
+            data-bs-target="#carouselChallenges"
+            [attr.data-bs-slide-to]="i"
+            [class.active]="i === 0"
+            [attr.aria-label]="'Slide ' + (i+1)">
+    </button>
+  </div>
+
+  <!-- Slides -->
+  <div class="carousel-inner">
+    <div *ngFor="let group of challengeSlides; let i = index" 
+         class="carousel-item"
+         [class.active]="i === 0">
+      <div class="d-flex flex-row justify-content-center gap-4">
+  <div *ngFor="let challenge of group" class="card custom-card-horizontal flex-shrink-0">
+    <div class="card-body d-flex align-items-center">
+      
+      <!-- Icône ou image à gauche -->
+     <div class="me-3">
+  <i class="bi bi-flag-fill text-navy" style="font-size: 3rem;"></i>
+</div>
+
+
+      <!-- Texte à droite -->
+      <div>
+        <h6 class="fw-bold text-uppercase text-navy">Challenge en cours</h6>
+        <p class="text-dark fw-bold">{{ challenge.name }}</p>
+        <p class="text-muted mb-2">
+          Du {{ challenge.dateDebut | date:'dd/MM/yyyy' }} au {{ challenge.dateFin | date:'dd/MM/yyyy' }}
         </p>
+      <button [routerLink]="['/home/challengedetails', challenge.id]" class="btn btn-outline-secondary btn-sm">
+  ...Voir détails
+</button>
 
-        <!-- Dates du challenge -->
-        <div class="mb-0">
-          <span class="badge bg-info text-dark me-2">📅</span>
-          <span class="fw-bold">
-            Du {{ challenge.dateDebut | date:'dd/MM/yyyy' }}
-            au {{ challenge.dateFin | date:'dd/MM/yyyy' }}
-          </span>
-        </div>
       </div>
+
     </div>
   </div>
 </div>
 
-<ng-template #aucunChallenge>
-  <div class="col-12 col-md-3 mb-4">
-    <div class="card shadow">
-      <div class="card-hover card-body py-4 text-center">
-        <h6 class="mb-2 fw-bold">🏁 Challenge en cours</h6>
-        <p class="text-muted">Aucun challenge en cours</p>
-      </div>
     </div>
   </div>
-</ng-template>
+
+  <!-- Navigation -->
+  <button class="carousel-control-prev custom-btn" type="button" data-bs-target="#carouselChallenges" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next custom-btn" type="button" data-bs-target="#carouselChallenges" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <div class="container mt-4">
  
 
  
 <div class="container mt-4">
-  <h5 class="fw-bold mb-3">📊 Revenu par Challenge en Cours</h5>
- <canvas
-  id="bar-challenge-chart"
-  width="300"
-  height="450">
-</canvas>
+  <div class="row">
+    <!-- Bar Chart -->
+    <div class="col-md-6">
+      <h5 class="fw-bold mb-3"> Revenu par Challenge en Cours</h5>
+      <canvas id="bar-challenge-chart" width="300" height="350"></canvas>
+    </div>
+
+    <!-- Donut Chart -->
+    <div class="col-md-6">
+      <h5 class="fw-bold mb-3"> Répartition Graphique (Donut)</h5>
+      <canvas id="donut-chart" width="300" height="350"></canvas>
+    </div>
+  </div>
 </div>
+
+
 
 
   <ng-template #noData>
