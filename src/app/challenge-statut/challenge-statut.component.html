@@ -1,0 +1,18 @@
+<h2 mat-dialog-title>{{ statusLabel }}</h2>
+
+<mat-dialog-content>
+  <ul class="list-group">
+    <li *ngFor="let challenge of data.challenges" class="list-group-item">
+      {{ challenge.name }}
+      <small class="text-muted">({{ challenge.dateDebut | date:'dd/MM/yyyy' }} - {{ challenge.dateFin | date:'dd/MM/yyyy' }})</small>
+      <button  (click)="viewChallenge(challenge)" title="Voir">
+             <img src="../../../assets/voir.png" alt="" width="30" height="30">
+            </button>
+    </li>
+  </ul>
+   
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button color="primary" (click)="close()">Annuler</button>
+</mat-dialog-actions>

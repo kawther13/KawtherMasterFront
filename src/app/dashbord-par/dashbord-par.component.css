@@ -1,0 +1,147 @@
+/* Fond global du slider */
+.challenge-carousel-container {
+  background: #f2f2f2; /* gris clair */
+  border-radius: 12px;
+  padding: 20px;
+}
+
+/* Carte challenge */
+.challenge-card {
+  width: 18rem;
+  border: none;
+  border-radius: 15px;
+  background-color: #e6e6e6; /* gris clair pour cartes */
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  cursor: pointer;
+}
+
+/* Effet au survol */
+.challenge-card:hover {
+  background-color: #cccccc; /* gris plus foncé au hover */
+  transform: translateY(-5px);
+  box-shadow: 0px 8px 18px rgba(0,0,0,0.12);
+}
+
+/* Icônes flèches blanches */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: invert(1);
+}
+
+/* Titre du challenge */
+.challenge-card h5 {
+  color: #23332c; /* vert Bootstrap */
+}
+
+/* Texte dates */
+.challenge-card p {
+  color: #555; /* gris moyen */
+}
+/*************************************************/
+.custom-btn:hover .carousel-control-prev-icon,
+.custom-btn:hover .carousel-control-next-icon {
+  background-color: #333;
+}
+/**********/
+/* Carte globale */
+.participation-card {
+  margin: 16px;
+}
+
+/* Container horizontal */
+.kpi-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+/* Chaque KPI */
+.kpi-box {
+  flex: 1 1 calc(33.33% - 12px); /* 3 KPI sur une ligne */
+  background: #f5f5f5;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  transition: background 0.3s, transform 0.3s;
+}
+
+/* Texte label */
+.kpi-label {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* Valeur */
+.kpi-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* Statut Acceptés */
+.kpi-box.accepted {
+  background: #e8f5e9; /* vert clair */
+  color: #2e7d32;
+}
+
+/* Statut Refusés */
+.kpi-box.refused {
+  background: #ffebee; /* rouge clair */
+  color: #c62828;
+}
+
+/* Statut En attente */
+.kpi-box.pending {
+  background: #fff3e0; /* orange clair */
+  color: #ef6c00;
+}
+
+/* Hover pour interactivité */
+.kpi-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* Titres */
+.title-simple {
+  font-family: "Roboto", sans-serif;
+  font-weight: 600;
+  font-size: 40px;
+  color: #02293c; 
+  letter-spacing: 0.2px;
+  margin: 0;
+}
+
+
+.kpi-container {
+  display: flex;
+  gap: 12px;
+  justify-content: space-around;
+}
+
+.kpi-box {
+  flex: 1;
+  background: #f5f5f5;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.kpi-label {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.kpi-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.kpi-box.active {
+  background: #e8f5e9; /* vert clair */
+  color: #2e7d32;
+}
+#ventes-semaine-chart {
+  max-width: 600px;
+  max-height: 400px;
+}

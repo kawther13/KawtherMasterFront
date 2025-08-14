@@ -14,7 +14,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
-
+import { MatDialog } from '@angular/material/dialog';
+import { ParticipantDetailsDialogComponent } from '../participant-details-dialog/participant-details-dialog.component';
 @Component({
   selector: 'app-dashbord-challenge',
   standalone: true,
@@ -62,7 +63,7 @@ export class DashbordChallengeComponent {
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
 
-  constructor(private route: ActivatedRoute, private dashboardService: DashboardChallengeService) { }
+  constructor(private route: ActivatedRoute, private dashboardService: DashboardChallengeService,private dialog: MatDialog) { }
 
   ngOnInit(): void {
     this.challengeId = +this.route.snapshot.paramMap.get('id')!;
@@ -214,4 +215,19 @@ loadClassement() {
     this.dashboardService.getTopClassement(this.challengeId, this.role, this.n)
       .subscribe(data => this.classementList = data);
   }
+  /********************* */
+openDialog(p: any, challengeId: number): void {
+  this.dialog.open(ParticipantDetailsDialogComponent, {
+    width: '800px', maxWidth: '95vw', // ✅ important pour les écrans plus petits
+      disableClose: true,
+      panelClass: 'stepper-dialog-panel',
+    data: {
+      codePar: p.codePar,
+      role: p.role,
+      challengeId: challengeId  // <== tu passes ici l'id du challenge
+    }
+  });
+}
+
+
 }

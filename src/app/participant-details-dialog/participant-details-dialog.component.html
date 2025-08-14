@@ -1,0 +1,38 @@
+<div *ngIf="loading" class="p-3 text-center">
+  <mat-spinner diameter="40"></mat-spinner>
+</div>
+
+<div *ngIf="!loading && !errorMsg">
+  <!-- Progress bar -->
+  <div class="stat-card p-3 border rounded">
+    <div class="mb-2">
+      <div class="progress" style="height: 25px;">
+        <div
+          class="progress-bar"
+          role="progressbar"
+          [style.width.%]="pourcentage"
+         
+            [class.bg-success]="pourcentage === 100"
+  [class.bg-danger]="pourcentage < 100">
+          {{ pourcentage }}%
+        </div>
+      </div>
+    </div>
+
+    <!-- Infos -->
+    <div class="stats-text mt-2">
+      <strong>Rang :</strong> {{ rang }} |
+      <strong>Revenu :</strong> {{ revenu }} |
+      <strong>Contrats :</strong> {{ contrats }} |
+      <strong>Score :</strong> {{ score }}
+    </div>
+  </div>
+</div>
+
+<div *ngIf="errorMsg" class="alert alert-danger">
+  {{ errorMsg }}
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-raised-button color="primary" (click)="close()">Fermer</button>
+</div>

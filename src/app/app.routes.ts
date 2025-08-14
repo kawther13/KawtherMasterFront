@@ -31,6 +31,7 @@ import { AddChallengeStepperComponent } from './add-challenge-stepper/add-challe
 import { DashbordUserComponent } from './dashbord-user/dashbord-user.component';
 import { SliderComponent } from './slider/slider.component';
 import { DashbordChallengeComponent } from './dashbord-challenge/dashbord-challenge.component';
+import { DashbordParComponent } from './dashbord-par/dashbord-par.component';
 
 
 export const routes: Routes = [
@@ -59,12 +60,11 @@ export const routes: Routes = [
   component: AddChallengeStepperComponent
 }
 , { path: 'challengedetails/:id', component: DashbordChallengeComponent },
-
+{path:'dashbordPar',component:DashbordParComponent}
 ]
 
 
 
 },
-{path:'slide',component:SliderComponent}
-
+{path:'slide',component:SliderComponent},
 ];

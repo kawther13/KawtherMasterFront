@@ -35,4 +35,13 @@ export class DashboardChallengeService {
       .set('n', n.toString());
     return this.http.get<any[]>(this.baseUrl, { params });
   }
+
+ getClassementByCodePar(codePar: string, challengeId: number) {
+  return this.http.get<any>(`${this.baseUrl}/classement/${codePar}/${challengeId}`);
+}
+
+
+  getConditionGain(challengeId: any, role: any) {
+    return this.http.get<any>(`${this.baseUrl}/condition-gain/${challengeId}/${role}`);
+  }
 }

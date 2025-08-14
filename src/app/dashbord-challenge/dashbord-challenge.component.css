@@ -94,6 +94,28 @@ canvas {
   height: 100% !important;
   
 }
+/************************/
+.progress-container {
+  background-color: #ddd;
+  height: 25px;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
 
+.progress-bar {
+  height: 100%;
+  text-align: center;
+  line-height: 25px;
+  color: white;
+}
+
+.progress-green {
+  background-color: green;
+}
+
+.progress-red {
+  background-color: red;
+}
 
 

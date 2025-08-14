@@ -120,7 +120,6 @@ onTypeChange(value: TypeScore) {
 }
 
 
-
 onSubmit() {
   const formValue = this.scoreForm.value;
 

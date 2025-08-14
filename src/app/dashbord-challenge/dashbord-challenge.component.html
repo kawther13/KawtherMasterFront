@@ -37,6 +37,7 @@
           <th>Nom</th>
           <th>Rôle</th>
           <th>État</th>
+          <th></th>
         </tr>
       </thead>
       <tbody>
@@ -49,7 +50,11 @@
               {{ p.etat }}
             </span>
           </td>
+           <td>
+      <button (click)="openDialog(p,challengeId)">+</button>
+
         </tr>
+        
       </tbody>
     </table>
 
@@ -161,3 +166,5 @@
     </tr>
   </tbody>
 </table>
+<br> 
+<br>

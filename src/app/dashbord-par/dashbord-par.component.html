@@ -1,0 +1,131 @@
+
+  
+<h4 class="fw-bold text-Blue">Mes Challenges </h4>
+    
+    
+  <div class="challenge-carousel-container my-1" *ngIf="challengeSlides.length > 0">
+  
+
+
+  <div id="carouselChallenges" class="carousel slide" data-bs-ride="carousel">
+    
+    <!-- Indicateurs -->
+    <div class="carousel-indicators">
+      <button *ngFor="let slide of challengeSlides; let i = index"
+              type="button"
+              data-bs-target="#carouselChallenges"
+              [attr.data-bs-slide-to]="i"
+              [class.active]="i === 0"></button>
+    </div>
+
+    <!-- Contenu du carousel -->
+    <div class="carousel-inner">
+      <div *ngFor="let group of challengeSlides; let i = index"
+           class="carousel-item"
+           [class.active]="i === 0">
+        <div class="d-flex justify-content-center gap-4 flex-wrap">
+          
+          <!-- Carte Challenge -->
+          <div *ngFor="let challenge of group" class="card challenge-card p-3">
+            <div class="card-body text-center">
+              <h5 class="fw-bold">{{ challenge.name }}</h5>
+              <p class="mb-2">
+                📅 Du {{ challenge.dateDebut | date:'dd/MM/yyyy' }}  au <br>
+          📅 {{ challenge.dateFin | date:'dd/MM/yyyy' }}
+              </p>
+              <button [routerLink]="['/home/challengedetails', challenge.id]" 
+                      class="btn btn-success btn-sm px-4">
+                Voir détails
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Contrôles -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselChallenges" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselChallenges" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</div><mat-card class="participation-card" >
+  <mat-card-header>
+    <mat-card-title class="title-simple">Statuts des participations</mat-card-title>
+  </mat-card-header>
+
+  <br>
+<mat-card-content>
+  <div class="kpi-container">
+
+    <!-- Acceptés -->
+    <div class="kpi-box accepted mat-elevation-z2" (click)="openChallengesDialog('ACCEPTE')">
+      <div class="kpi-label">Acceptés</div>
+      <div class="kpi-value">{{ stats.accepte }}</div>
+    </div>
+
+    <!-- Refusés -->
+    <div class="kpi-box refused mat-elevation-z2" (click)="openChallengesDialog('REFUSE')">
+      <div class="kpi-label">Refusés</div>
+      <div class="kpi-value">{{ stats.refuse }}</div>
+    </div>
+
+    <!-- En attente -->
+    <div class="kpi-box pending mat-elevation-z2" (click)="openChallengesDialog('EN_ATTENTE')">
+      <div class="kpi-label">En attente</div>
+      <div class="kpi-value">{{ stats.enAttente }}</div>
+    </div>
+
+  </div>
+</mat-card-content>
+
+</mat-card>
+
+<!-- Donut Chart -->
+<div class="row">
+  <!-- Donut Chart -->
+  <div class="col-md-6">
+    <h5 class="fw-bold mb-3">Répartition des produits (Donut)</h5>
+    <canvas id="donut-chart" style="max-width: 300px; height: 350px; display: block; margin: auto;"></canvas>
+  </div>
+
+  <!-- Courbe Évolution -->
+  <div class="col-md-6">
+    <mat-card style="max-width: 100%; margin: auto;">
+      <mat-card-header>
+        <mat-card-title>Évolution des ventes par semaine</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div style="width: 100%; max-width: 600px; margin: auto;">
+          <canvas id="ventes-semaine-chart"></canvas>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
+
+
+<mat-card class="participation-card">
+  <mat-card-header>
+    <mat-card-title class="title-simple">Statistiques Participant</mat-card-title>
+  </mat-card-header>
+<br>
+  <mat-card-content>
+    <div class="kpi-container">
+      <div class="kpi-box mat-elevation-z2 active">
+        <div class="kpi-label">Total Contrats</div>
+        <div class="kpi-value">{{ totalContrats }}</div>
+      </div>
+      <div class="kpi-box mat-elevation-z2">
+        <div class="kpi-label">Revenu Total</div>
+        <div class="kpi-value">{{ revenuTotal | number:'1.2-2' }} dt</div>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+
